@@ -1,0 +1,68 @@
+<UserControl x:Class="EAD_FreelanceMarketplace.Views.Freelancer.ManageGigsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Style for DataGrid Column Headers -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#34495E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <!-- Style for DataGrid Rows -->
+        <Style TargetType="DataGridRow">
+            <Setter Property="Padding" Value="0,5"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EAF2F8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Style for DataGrid Cells -->
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Border Background="White" CornerRadius="10" Padding="30">
+            <StackPanel>
+                <TextBlock Text="Manage Your Gigs" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+                <DataGrid ItemsSource="{Binding Gigs}" SelectedItem="{Binding SelectedGig}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False" Background="White" BorderBrush="#BDC3C7" BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0" AlternatingRowBackground="#F9F9F9" HeadersVisibility="Column" SelectionChanged="DataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Category" Binding="{Binding Category.CategoryName}" Width="150" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Price (Rs.)" Binding="{Binding Price, StringFormat=N2}" Width="100"/>
+                        <DataGridTextColumn Header="Delivery Days" Binding="{Binding DeliveryDays}" Width="120"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt, StringFormat='d'}" Width="120" IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                    <Button Content="Update Selected Gig" Command="{Binding UpdateGigCommand}" Background="#27AE60" Foreground="White" FontWeight="Bold" Height="35" Width="180" Margin="0,0,20,0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button Content="Delete Selected Gig" Command="{Binding DeleteGigCommand}" Background="#E74C3C" Foreground="White" FontWeight="Bold" Height="35" Width="180">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+
+                <TextBlock Text="{Binding FeedbackMessage}" Foreground="#3498DB" Margin="0,10,0,0" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

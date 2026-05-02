@@ -1,0 +1,39 @@
+<UserControl x:Class="EAD_FreelanceMarketplace.Views.Client.ClientDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="{Binding WelcomeMessage}" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,5"/>
+            <TextBlock Text="Here is an overview of your activity." FontSize="16" Foreground="#7F8C8D"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="3" Rows="1" VerticalAlignment="Top">
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Total Orders Placed" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Stats.TotalOrdersPlaced}" Foreground="#2C3E50" FontSize="36" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="10,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Active Orders" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Stats.ActiveOrders}" Foreground="#E67E22" FontSize="36" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Total Amount Spent" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock Foreground="#27AE60" FontSize="36" FontWeight="Bold" Margin="0,10,0,0">
+                        <Run Text="Rs. "/>
+                        <Run Text="{Binding Stats.TotalSpent, StringFormat=N0}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</UserControl>

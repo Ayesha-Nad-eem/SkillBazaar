@@ -1,0 +1,87 @@
+<Window x:Class="EAD_FreelanceMarketplace.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SkillBazaar - Dashboard" Height="700" Width="1100" WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <!-- Style for Sidebar Buttons -->
+        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="25,15"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34495E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" Background="#2C3E50">
+            <Grid Margin="0,20,0,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Logo and User Info -->
+                    <RowDefinition Height="*"/>    <!-- Navigation Links -->
+                    <RowDefinition Height="Auto"/> <!-- Logout Button at Bottom -->
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="SkillBazaar" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    
+                    <TextBlock Text="{Binding CurrentUserName}" Foreground="#BDC3C7" HorizontalAlignment="Center" FontSize="14"/>
+                    <TextBlock Text="{Binding CurrentUserRole}" Foreground="#7F8C8D" HorizontalAlignment="Center" FontSize="12" Margin="0,0,0,30"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Common: Dashboard -->
+                        <Button Content="Dashboard" Command="{Binding ShowDashboardCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+
+                        <!-- Client Menu -->
+                        <StackPanel Visibility="{Binding IsClient}">
+                            <Button Content="Browse Gigs" Command="{Binding ShowBrowseGigsCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="My Orders" Command="{Binding ShowClientOrdersCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                        </StackPanel>
+
+                        <!-- Freelancer Menu -->
+                        <StackPanel Visibility="{Binding IsFreelancer}">
+                            <Button Content="Create Gig" Command="{Binding ShowCreateGigCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Manage Gigs" Command="{Binding ShowManageGigsCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Orders" Command="{Binding ShowFreelancerOrdersCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Earnings Report" Command="{Binding ShowEarningsReportCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                        </StackPanel>
+
+                        <!-- Admin Menu -->
+                        <StackPanel Visibility="{Binding IsAdmin}">
+                            <Button Content="Manage Users" Command="{Binding ShowManageUsersCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Manage Gigs" Command="{Binding ShowManageGigsAdminCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Manage Orders" Command="{Binding ShowManageOrdersCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Sales Report" Command="{Binding ShowAdminSalesReportCommand}" Style="{StaticResource SidebarButtonStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Logout -->
+                <Button Grid.Row="2" Content="Logout" Command="{Binding LogoutCommand}" Style="{StaticResource SidebarButtonStyle}" Foreground="#E74C3C"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1" Background="#ECF0F1">
+            <ContentControl Content="{Binding CurrentView}" Margin="20"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,88 @@
+<UserControl x:Class="EAD_FreelanceMarketplace.Views.Freelancer.EarningsReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Earnings Report" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <!-- Report Dashboard -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <StackPanel Margin="0,0,0,30">
+                
+                <!-- Financials -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#27AE60" CornerRadius="10" Padding="25">
+                        <StackPanel>
+                            <TextBlock Text="Total Earnings" Foreground="White" FontSize="18" FontWeight="SemiBold" Opacity="0.9"/>
+                            <TextBlock Foreground="White" FontSize="36" FontWeight="Bold" Margin="0,10,0,0">
+                                <Run Text="Rs."/>
+                                <Run Text="{Binding Earnings.TotalEarnings, StringFormat=N0}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#2980B9" CornerRadius="10" Padding="25">
+                        <StackPanel>
+                            <TextBlock Text="Monthly Earnings" Foreground="White" FontSize="18" FontWeight="SemiBold" Opacity="0.9"/>
+                            <TextBlock Foreground="White" FontSize="36" FontWeight="Bold" Margin="0,10,0,0">
+                                <Run Text="Rs."/>
+                                <Run Text="{Binding Earnings.MonthlyEarnings, StringFormat=N0}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Order Stats -->
+                <UniformGrid Columns="2" Rows="2" Margin="0,0,0,20">
+                    <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,10,10">
+                        <StackPanel>
+                            <TextBlock Text="Total Orders" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Earnings.TotalOrders}" Foreground="#2C3E50" FontSize="28" FontWeight="Bold" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" CornerRadius="8" Padding="20" Margin="10,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Completed Orders" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Earnings.CompletedOrders}" Foreground="#27AE60" FontSize="28" FontWeight="Bold" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" CornerRadius="8" Padding="20" Margin="0,10,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Pending Orders" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Earnings.PendingOrders}" Foreground="#E67E22" FontSize="28" FontWeight="Bold" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" CornerRadius="8" Padding="20" Margin="10,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Cancelled Orders" Foreground="#7F8C8D" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Earnings.CancelledOrders}" Foreground="#E74C3C" FontSize="28" FontWeight="Bold" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Best Selling -->
+                <Border Background="White" CornerRadius="10" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Best-Selling Gig" Foreground="#7F8C8D" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding Earnings.BestSellingGig}" Foreground="#8E44AD" FontSize="22" FontWeight="Bold" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

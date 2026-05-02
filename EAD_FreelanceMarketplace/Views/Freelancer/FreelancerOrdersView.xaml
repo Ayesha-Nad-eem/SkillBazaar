@@ -1,0 +1,84 @@
+<UserControl x:Class="EAD_FreelanceMarketplace.Views.Freelancer.FreelancerOrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Manage Received Orders" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <!-- Orders Grid -->
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="20">
+            <DataGrid ItemsSource="{Binding Orders}" AutoGenerateColumns="False" IsReadOnly="True" 
+                      HeadersVisibility="Column" Background="White" BorderThickness="0" 
+                      RowBackground="#F9F9F9" AlternatingRowBackground="White" GridLinesVisibility="None" RowHeight="50">
+                
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#34495E"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,0"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#EAF2F8"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" Width="80"/>
+                    <DataGridTextColumn Header="Gig Title" Binding="{Binding Gig.Title}" Width="*"/>
+                    <DataGridTextColumn Header="Client" Binding="{Binding Client.FullName}" Width="150"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding OrderDate, StringFormat=d}" Width="90"/>
+                    <DataGridTextColumn Header="Delivery" Binding="{Binding DeliveryDate, StringFormat=d}" Width="90"/>
+                    <DataGridTextColumn Header="Price (Rs)" Binding="{Binding TotalAmount, StringFormat=N0}" Width="90"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding OrderStatus}" Width="110"/>
+                    
+                    <DataGridTemplateColumn Header="Action" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Update Status" 
+                                        Command="{Binding DataContext.UpdateStatusCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                                        CommandParameter="{Binding}"
+                                        Background="#27AE60" Foreground="White" FontWeight="Bold" Width="120" Height="30">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="3"/>
+                                        </Style>
+                                        <Style TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding OrderStatus}" Value="Completed">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                    <Setter Property="Background" Value="#BDC3C7"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding OrderStatus}" Value="Cancelled">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                    <Setter Property="Background" Value="#BDC3C7"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
